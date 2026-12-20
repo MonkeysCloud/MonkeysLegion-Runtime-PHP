@@ -1,0 +1,42 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        php: ['8.4', '8.5']
+        dependencies: [lowest, highest]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          extensions: sockets
+          tools: composer:latest
+          coverage: none
+      - name: Resolve dependency bounds
+        env:
+          DEPENDENCY_SET: ${{ matrix.dependencies }}
+        run: |
+          composer validate --strict
+          if [ "$DEPENDENCY_SET" = lowest ]; then
+            set -- --prefer-lowest --prefer-stable
+          else
+            set --
+          fi
+          composer update --no-interaction --prefer-dist "$@"
+      - run: composer audit --locked
+      - run: git ls-files -z -- '*.php' | xargs -0 -n 1 php -l
+      - run: composer phpstan
+      - run: composer test

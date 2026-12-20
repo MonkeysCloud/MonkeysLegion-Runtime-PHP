@@ -1,0 +1,39 @@
+{
+    "name": "monkeyscloud/monkeyslegion-runtime",
+    "description": "Standalone PSR-15 worker adapters for FrankenPHP and RoadRunner.",
+    "keywords": ["frankenphp", "roadrunner", "psr-15", "worker"],
+    "homepage": "https://github.com/MonkeysCloud/MonkeysLegion-Runtime-PHP",
+    "type": "library",
+    "license": "MIT",
+    "require": {
+        "php": "^8.4",
+        "psr/http-factory": "^1.1",
+        "psr/http-message": "^2.0",
+        "psr/http-server-handler": "^1.0"
+    },
+    "require-dev": {
+        "nyholm/psr7": "^1.8",
+        "nyholm/psr7-server": "^1.1",
+        "phpstan/phpstan": "^2.1",
+        "phpunit/phpunit": "^11.5",
+        "spiral/roadrunner-http": "^4.2"
+    },
+    "suggest": {
+        "nyholm/psr7-server": "Create a PSR-7 server request from FrankenPHP worker superglobals.",
+        "spiral/roadrunner-http": "Install ^4.2 to use the optional RoadRunner adapter."
+    },
+    "autoload": {
+        "psr-4": {"MonkeysLegion\\Runtime\\": "src/"}
+    },
+    "autoload-dev": {
+        "psr-4": {"MonkeysLegion\\Runtime\\Tests\\": "tests/"}
+    },
+    "config": {
+        "allow-plugins": false,
+        "sort-packages": true
+    },
+    "scripts": {
+        "test": "phpunit",
+        "phpstan": "phpstan analyse --no-progress"
+    }
+}
